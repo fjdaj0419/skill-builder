@@ -4,7 +4,9 @@
 
 [中文](README.md) ｜ [English](README.en.md)
 
-## What it is
+![skill-builder banner](assets/banner.svg)
+
+## 🧩 What it is
 
 `skill-builder` is a skill that builds skills. It does not write you a prompt; it compresses something you already do repeatedly into a skill directory:
 
@@ -15,7 +17,7 @@ The problem it solves is process capture. You release every week, produce the sa
 **Good for**: frequent, stable, well-bounded workflows.
 **Not for**: one-off tasks, single prompt polishing, or improving someone else's skill (v1 has no Improve mode).
 
-## Features
+## ✨ Features
 
 | Feature | What it does |
 |---|---|
@@ -27,29 +29,19 @@ The problem it solves is process capture. You release every week, produce the sa
 | Multi-platform | DSH, Claude Code and generic Agent Skills packages in v1; others marked "supported, unverified" |
 | Worked example | `examples/pdf-rotate/` is a complete artifact from brief to report |
 
-## Workflow
+## 🧭 Workflow
 
-```
-One-line description
-   │
-   ├─ 7-group interview ──→ brief.md (status: confirmed)
-   │
-   ├─ Generate ──────────→ SKILL.md + scripts/ + references/ + evals/
-   │
-   ├─ Test ──────────────→ R1 triggers / R2 structure / R3 execution
-   │                          │
-   │                          ├─ pass → deliver
-   │                          └─ fail → fix the matching group, rerun
-   │
-   └─ Blind read ────────→ R4: an uninformed agent restates the flow
-```
+![workflow](assets/workflow.svg)
 
-## Repository layout
+On failure, fix the matching group and rerun; R4 blind read is done by a human or subagent.
+
+## 📦 Repository layout
 
 ```
 skill-builder/
 ├── README.md                  # Chinese
 ├── README.en.md               # English (this file)
+├── assets/                    # banner, workflow, test card
 ├── .gitignore
 ├── skill-builder/             # the skill itself
 │   ├── SKILL.md               # entry: interview → generate → test → deliver
@@ -75,7 +67,7 @@ skill-builder/
         └── report.md
 ```
 
-## Install
+## ⚡ Install
 
 Requires Python 3.9+.
 
@@ -92,7 +84,17 @@ cp -R skill-builder/skill-builder ~/.claude/skills/skill-builder
 
 No restart is required; the skill is discovered from the directory. If it does not appear, check that `SKILL.md` exists in the target directory.
 
-## Usage
+## 🛠️ Usage
+
+### Invocation
+
+Most hosts let you call it directly with a slash:
+
+```text
+/skill-builder
+```
+
+Type `/` and pick the name. If your host does not support slash commands, the natural-language triggers below work just as well.
 
 ### Triggering
 
@@ -127,7 +129,7 @@ python3 skill-builder/scripts/package_skill.py <skill-dir> [--out <dir>]
 2. Without `--yes` the script exits `2`, forcing an explicit confirmation.
 3. Exit `0` = pass (`PASS 🎉`), `1` = failures with fix hints, `3` = missing artifacts.
 
-## Example: pdf-rotate
+## 🧪 Example: pdf-rotate
 
 `examples/pdf-rotate/` is a full walkthrough:
 
@@ -147,13 +149,15 @@ python3 skill-builder/scripts/test_skill.py examples/pdf-rotate \
   --brief examples/pdf-rotate/brief.md --yes
 ```
 
-## Self-checks
+## ✅ Self-checks
 
 | Target | Command | Result |
 |---|---|---|
 | The skill itself | `validate_skill.py skill-builder --meta` | 15/15 |
 | The example | `validate_skill.py examples/pdf-rotate … --strict-refs` | 21/21 |
 | The example tests | `test_skill.py examples/pdf-rotate … --yes` | `PASS 🎉 R1 9/9 · R2 21/21 · R3 1/1` |
+
+![test output](assets/test-pass.svg)
 
 What R1–R4 mean:
 
@@ -166,7 +170,7 @@ What R1–R4 mean:
 
 > R1 is a heuristic pre-check for fast regression; disputed samples still deserve human or model review.
 
-## How it differs from skill-creator
+## 🆚 How it differs from skill-creator
 
 | | skill-creator | skill-builder |
 |---|---|---|
@@ -178,7 +182,7 @@ What R1–R4 mean:
 
 They complement each other: use `skill-creator` to build judgment, then `skill-builder` to turn a process into a maintainable package.
 
-## Platform support
+## 🌍 Platform support
 
 | Platform | Status |
 |---|---|
@@ -187,14 +191,14 @@ They complement each other: use `skill-creator` to build judgment, then `skill-b
 | Generic Agent Skills package | v1 support (structural convention) |
 | Codex / Cursor / OpenClaw / Hermes etc. | Supported but unverified; no adapters generated |
 
-## Limitations
+## ⚠️ Limitations
 
 - v1 only does **Create + retest**; no "improve an existing skill".
 - R1 is heuristic, not real model routing.
 - R4 is manual/subagent-driven, not automated.
 - Not verified on Windows; on Linux use `sha256sum` instead of `shasum`.
 
-## To be added
+## 📝 To be added
 
 - **LICENSE**: (待补充：no license chosen yet)
 - **Version**: (待补充：no version declared in the repo)

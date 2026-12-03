@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="test output">
+  <rect width="900" height="240" rx="14" fill="#0b1220" stroke="#1e293b"/>
+  <circle cx="26" cy="24" r="6" fill="#ef4444"/><circle cx="48" cy="24" r="6" fill="#f59e0b"/><circle cx="70" cy="24" r="6" fill="#22c55e"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
+    <text x="32" y="72" fill="#94a3b8">$ python3 scripts/test_skill.py examples/pdf-rotate --yes</text>
+    <text x="32" y="112" fill="#e2e8f0"># test: pdf-rotate</text>
+    <text x="32" y="144" fill="#86efac">R1  9/9    R2  21/21    R3  1/1</text>
+    <text x="32" y="184" fill="#4ade80" font-weight="700">PASS 🎉</text>
+    <text x="132" y="184" fill="#94a3b8">structure + triggers + script smoke</text>
+  </g>
+</svg>

@@ -4,7 +4,9 @@
 
 [中文](README.md) ｜ [English](README.en.md)
 
-## 简介
+![skill-builder 横幅](assets/banner.svg)
+
+## 🧩 简介
 
 `skill-builder` 是一个"造 skill 的 skill"。它不替你写一段提示词，而是把一次真实做过的事，沿固定流程压成一个 skill 目录：
 
@@ -15,7 +17,7 @@
 **适合**：高频、步骤稳定、有明确输入输出的流程。
 **不适合**：一次性任务、单次提示词优化、改进他人已有 skill（v1 不含 Improve）。
 
-## 核心特性
+## ✨ 核心特性
 
 | 特性 | 说明 |
 |---|---|
@@ -27,29 +29,19 @@
 | 多平台 | 首版支持 DSH、Claude Code、通用 Agent Skills 包；其余平台标"支持但未验证" |
 | 示例驱动 | `examples/pdf-rotate/` 是完整产物，从 brief 到报告可直接对照 |
 
-## 工作流
+## 🧭 工作流
 
-```
-一句话描述
-   │
-   ├─ 7 组访谈 ──→ brief.md（status: confirmed）
-   │
-   ├─ 生成 ─────→ SKILL.md + scripts/ + references/ + evals/
-   │
-   ├─ 测试 ─────→ R1 触发 / R2 结构 / R3 执行
-   │                 │
-   │                 ├─ 通过 → 交付
-   │                 └─ 失败 → 回改对应组，重跑
-   │
-   └─ 盲读 ─────→ R4：不知情 agent 只读正文复述流程
-```
+![工作流](assets/workflow.svg)
 
-## 仓库结构
+失败时回改对应组再重跑；R4 盲读由人工或子代理完成。
+
+## 📦 仓库结构
 
 ```
 skill-builder/
 ├── README.md                  # 中文说明（本文件）
 ├── README.en.md               # English
+├── assets/                    # 图示（banner / workflow / test）
 ├── .gitignore
 ├── skill-builder/             # 技能本体
 │   ├── SKILL.md               # 入口：访谈 → 生成 → 复测 → 交付
@@ -75,7 +67,7 @@ skill-builder/
         └── report.md
 ```
 
-## 安装
+## ⚡ 安装
 
 要求 Python 3.9+。
 
@@ -92,7 +84,17 @@ cp -R skill-builder/skill-builder ~/.claude/skills/skill-builder
 
 安装后无需重启，Agent 的技能列表会自动发现；若未出现，检查目标目录下是否存在 `SKILL.md`。
 
-## 使用
+## 🛠️ 使用
+
+### 调用方式
+
+大多数宿主支持直接用斜杠调用：
+
+```text
+/skill-builder
+```
+
+输入 `/` 后按名字选择即可；不支持斜杠的宿主，用下面的自然语言说法同样可以触发。
 
 ### 触发
 
@@ -127,7 +129,7 @@ python3 skill-builder/scripts/package_skill.py <skill-dir> [--out <dir>]
 2. 脚本在无 `--yes` 时以退出码 `2` 拒绝运行，强制先向用户确认。
 3. 退出码 `0`：通过，输出 `PASS 🎉`；`1`：有失败项，列出回改建议；`3`：缺产物。
 
-## 示例：pdf-rotate
+## 🧪 示例：pdf-rotate
 
 `examples/pdf-rotate/` 是一次完整走查的产物：
 
@@ -147,13 +149,15 @@ python3 skill-builder/scripts/test_skill.py examples/pdf-rotate \
   --brief examples/pdf-rotate/brief.md --yes
 ```
 
-## 自测与校验
+## ✅ 自测与校验
 
 | 对象 | 命令 | 结果 |
 |---|---|---|
 | 自身结构 | `validate_skill.py skill-builder --meta` | 15/15 |
 | 示例结构 | `validate_skill.py examples/pdf-rotate … --strict-refs` | 21/21 |
 | 示例测试 | `test_skill.py examples/pdf-rotate … --yes` | `PASS 🎉 R1 9/9 · R2 21/21 · R3 1/1` |
+
+![测试结果](assets/test-pass.svg)
 
 R1–R4 的含义：
 
@@ -166,7 +170,7 @@ R1–R4 的含义：
 
 > R1 是启发式预判，用于快速回归；争议样本仍建议人工或模型复核。
 
-## 与 skill-creator 的边界
+## 🆚 与 skill-creator 的边界
 
 | 维度 | skill-creator | skill-builder |
 |---|---|---|
@@ -178,7 +182,7 @@ R1–R4 的含义：
 
 两者不冲突：先用 `skill-creator` 建立判断力，再用 `skill-builder` 把流程落成可维护的包。
 
-## 平台支持
+## 🌍 平台支持
 
 | 平台 | 状态 |
 |---|---|
@@ -187,14 +191,14 @@ R1–R4 的含义：
 | 通用 Agent Skills 包 | 首版支持（结构约定） |
 | Codex / Cursor / OpenClaw / Hermes 等 | 支持但未验证，不生成适配层 |
 
-## 限制
+## ⚠️ 限制
 
 - v1 只做 **Create + 复测**，不含"改进他人已有 skill"。
 - R1 为启发式判定，不等同真实模型路由。
 - R4 需要人工/子代理执行，未自动化。
 - 未在 Windows 上验证；`shasum` 在 Linux 需换 `sha256sum`。
 
-## 待补充
+## 📝 待补充
 
 - **LICENSE**：(待补充：开源许可证尚未选定)
 - **版本号**：(待补充：尚未在仓库中声明版本)
