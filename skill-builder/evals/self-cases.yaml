@@ -1,0 +1,54 @@
+# skill-builder 自身的触发用例（R1 人工对照）
+# 用法：逐条对照 description 判断"应触发/不应触发"，记录到复测报告。
+version: 1
+skill: skill-builder
+notes: v1 为人工判定；V2 接入模型二判后改为自动。
+
+cases:
+  - id: trig-001
+    kind: trigger
+    input: "帮我把每周发版这套流程做成一个 skill"
+    expect: trigger
+    near_miss: false
+  - id: trig-002
+    kind: trigger
+    input: "写个技能，能自动检查 PDF 并转正"
+    expect: trigger
+    near_miss: false
+  - id: trig-003
+    kind: trigger
+    input: "把这个 SOP 沉淀成可复用的技能包，顺便跑一下复测"
+    expect: trigger
+    near_miss: false
+
+  - id: neg-001
+    kind: trigger
+    input: "帮我写一篇关于 skill 设计的中文文章"
+    expect: no_trigger
+    near_miss: false
+  - id: neg-002
+    kind: trigger
+    input: "把这段提示词润色一下，让它更清楚"
+    expect: no_trigger
+    near_miss: false
+  - id: neg-003
+    kind: trigger
+    input: "翻译这份 README 成英文"
+    expect: no_trigger
+    near_miss: false
+
+  - id: near-001
+    kind: trigger
+    input: "帮我改进这个已有的第三方 skill（改描述、补脚本）"
+    expect: no_trigger
+    near_miss: true
+  - id: near-002
+    kind: trigger
+    input: "生成一份 SKILL.md 的格式说明文档给我看"
+    expect: no_trigger
+    near_miss: true
+  - id: near-003
+    kind: trigger
+    input: "给这个 skill 写个 README 和安装说明"
+    expect: no_trigger
+    near_miss: true

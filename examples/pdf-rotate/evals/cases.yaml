@@ -1,0 +1,63 @@
+version: 1
+skill: pdf-rotate
+cases:
+  - id: trig-001
+    kind: trigger
+    input: "旋转 PDF"
+    expect: trigger
+    near_miss: false
+  - id: trig-002
+    kind: trigger
+    input: "把扫描件转正"
+    expect: trigger
+    near_miss: false
+  - id: trig-003
+    kind: trigger
+    input: "调整 PDF 页面方向"
+    expect: trigger
+    near_miss: false
+  - id: neg-001
+    kind: trigger
+    input: "合并多个 PDF"
+    expect: no_trigger
+    near_miss: false
+  - id: neg-002
+    kind: trigger
+    input: "拆分 PDF"
+    expect: no_trigger
+    near_miss: false
+  - id: neg-003
+    kind: trigger
+    input: "OCR 识别"
+    expect: no_trigger
+    near_miss: false
+  - id: near-001
+    kind: trigger
+    input: "把 PDF 里的文字提取出来"
+    expect: no_trigger
+    near_miss: true
+  - id: near-002
+    kind: trigger
+    input: "压缩 PDF 体积"
+    expect: no_trigger
+    near_miss: true
+  - id: near-003
+    kind: trigger
+    input: "给 PDF 加水印"
+    expect: no_trigger
+    near_miss: true
+  - id: out-001
+    kind: output
+    input: "sample.pdf（2 页，横向）"
+    expect: "输出 sample_rotated.pdf，2 页，页面旋转 90°"
+    check: {type: manual}
+  - id: out-002
+    kind: output
+    input: "sample.pdf（2 页，横向）"
+    expect: "每页 /Rotate 等于指定角度（90/180/270）"
+    check: {type: manual}
+  - id: out-003
+    kind: output
+    input: "sample.pdf（2 页，横向）"
+    expect: "原 sample.pdf 的 hash 与 mtime 未变化"
+    check: {type: manual}
