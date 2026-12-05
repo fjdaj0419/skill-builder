@@ -12,10 +12,12 @@
 
 **free-form description → 7-group interview → brief → rule-based generation → automated tests → delivery**
 
+Since v2 it runs in three modes: **Create** (build from scratch), **Improve** (diagnose → 100-point score → fix item by item) and **Retest** (test only, no changes). Slash invocation asks for the mode first; Chinese mode words work too.
+
 The problem it solves is process capture. You release every week, produce the same report, review the same kind of document, clean the same data — and re-explain it every time. `skill-builder` turns that explanation into files the agent can follow, plus a way to check whether it actually did.
 
-**Good for**: frequent, stable, well-bounded workflows.
-**Not for**: one-off tasks, single prompt polishing, or improving someone else's skill (v1 has no Improve mode).
+**Good for**: frequent, stable, well-bounded workflows, and existing skills that need tightening.
+**Not for**: one-off tasks or single prompt polishing.
 
 ## ✨ Features
 
@@ -28,12 +30,16 @@ The problem it solves is process capture. You release every week, produce the sa
 | Quality gate | `validate_skill.py` with 20+ static checks; nothing is packaged unless it passes |
 | Multi-platform | DSH, Claude Code and generic Agent Skills packages in v1; others marked "supported, unverified" |
 | Worked example | `examples/pdf-rotate/` is a complete artifact from brief to report |
+| Three modes | Create / Improve / Retest; explicit wins, slash asks, mode is fixed for the run |
+| Improve an existing skill | Diagnose → 100-point score → fix item by item → `-improve` report; diagnose-only never writes or retests |
 
 ## 🧭 Workflow
 
 ![workflow](assets/workflow.svg)
 
 On failure, fix the matching group and rerun; R4 blind read is done by a human or subagent.
+
+For an existing skill, Improve runs: intake (three-line confirmation) → baseline → 3-minute checklist → ten-item deep check → short interview → severity → plan → confirm → apply → retest → `-improve` report. See `skill-builder/references/improve.md`.
 
 ## 📦 Repository layout
 
@@ -44,13 +50,14 @@ skill-builder/
 ├── assets/                    # banner, workflow, test card
 ├── .gitignore
 ├── skill-builder/             # the skill itself
-│   ├── SKILL.md               # entry: interview → generate → test → deliver
+│   ├── SKILL.md               # entry: three modes (Create / Improve / Retest)
 │   ├── brief.template.md      # single input contract
 │   ├── references/
 │   │   ├── interview.md       # question bank and routing
 │   │   ├── generation-rules.md# brief → tree/sections/scripts/evals rules
 │   │   ├── host-matrix.md     # platform paths, fields, packaging
 │   │   ├── method.md          # rationale and anti-patterns
+│   │   ├── improve.md         # Improve: S0–S10, 100-point rubric, report layout
 │   │   └── quality-gates.md   # 14 checks and R1–R4
 │   ├── scripts/
 │   │   ├── validate_skill.py  # 20+ structural checks
@@ -193,7 +200,7 @@ They complement each other: use `skill-creator` to build judgment, then `skill-b
 
 ## ⚠️ Limitations
 
-- v1 only does **Create + retest**; no "improve an existing skill".
+- Since v2: **Create / Improve / Retest**; Improve defaults to diagnose-only or a copy, in-place edits need a backup and per-item confirmation.
 - R1 is heuristic, not real model routing.
 - R4 is manual/subagent-driven, not automated.
 - Not verified on Windows; on Linux use `sha256sum` instead of `shasum`.

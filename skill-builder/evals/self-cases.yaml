@@ -1,8 +1,9 @@
 # skill-builder 自身的触发用例（R1 人工对照）
 # 用法：逐条对照 description 判断"应触发/不应触发"，记录到复测报告。
-version: 1
+# v1 只有 Create；v2 起含 Improve / Retest，near-001 由"不触发"改为"触发"。
+version: 2
 skill: skill-builder
-notes: v1 为人工判定；V2 接入模型二判后改为自动。
+notes: v1 为人工判定；v2 含三种模式，R1 仍以人工判定为准，test_skill 的启发式为辅助。
 
 cases:
   - id: trig-001
@@ -18,6 +19,16 @@ cases:
   - id: trig-003
     kind: trigger
     input: "把这个 SOP 沉淀成可复用的技能包，顺便跑一下复测"
+    expect: trigger
+    near_miss: false
+  - id: trig-004
+    kind: trigger
+    input: "复测 skill"
+    expect: trigger
+    near_miss: false
+  - id: trig-005
+    kind: trigger
+    input: "优化已有 skill"
     expect: trigger
     near_miss: false
 
@@ -37,11 +48,12 @@ cases:
     expect: no_trigger
     near_miss: false
 
+  # v2：改进已有 skill 从"排除"变为"Improve 触发"，用例随之翻转。
   - id: near-001
     kind: trigger
-    input: "帮我改进这个已有的第三方 skill（改描述、补脚本）"
-    expect: no_trigger
-    near_miss: true
+    input: "改进已有 skill"
+    expect: trigger
+    near_miss: false
   - id: near-002
     kind: trigger
     input: "生成一份 SKILL.md 的格式说明文档给我看"

@@ -12,10 +12,12 @@
 
 **自由描述 → 7 组访谈 → brief → 规则化生成 → 自动测试 → 交付**
 
+v2 起支持三种模式：**Create 新建**（从零造）、**Improve 改进**（诊断 → 100 分评分 → 逐项修复）、**Retest 复测**（只测不改）。斜杠调用未指明模式时先问模式，中文说法同样识别。
+
 它解决的问题是"流程沉淀"：你每周都在做发版、出报表、审文档、洗数据，但每次都要重新交代一遍。`skill-builder` 把这些交代固化成文件，让 Agent 下次自己照着做，并且能验证"做对了没有"。
 
-**适合**：高频、步骤稳定、有明确输入输出的流程。
-**不适合**：一次性任务、单次提示词优化、改进他人已有 skill（v1 不含 Improve）。
+**适合**：高频、步骤稳定、有明确输入输出的流程；手头已有但不够好的 skill。
+**不适合**：一次性任务、单次提示词优化。
 
 ## ✨ 核心特性
 
@@ -28,12 +30,16 @@
 | 质量闸门 | `validate_skill.py` 20+ 项静态检查；不通过不打包 |
 | 多平台 | 首版支持 DSH、Claude Code、通用 Agent Skills 包；其余平台标"支持但未验证" |
 | 示例驱动 | `examples/pdf-rotate/` 是完整产物，从 brief 到报告可直接对照 |
+| 三模式入口 | Create 新建 / Improve 改进 / Retest 复测；显式优先、斜杠先问、模式定下不换 |
+| 改进已有 skill | Improve：十项诊断 + 100 分评分 + 逐项确认修复 + `-improve` 报告；只诊断路径不动文件、不复测 |
 
 ## 🧭 工作流
 
 ![工作流](assets/workflow.svg)
 
 失败时回改对应组再重跑；R4 盲读由人工或子代理完成。
+
+改进已有 skill 走 Improve：受理（三行确认）→ 基线 → 三分钟清单 → 十项深查 → 轻访谈 → 定级 → 计划 → 确认 → 实施 → 复测 → `-improve` 报告。规则见 `skill-builder/references/improve.md`。
 
 ## 📦 仓库结构
 
@@ -44,13 +50,14 @@ skill-builder/
 ├── assets/                    # 图示（banner / workflow / test）
 ├── .gitignore
 ├── skill-builder/             # 技能本体
-│   ├── SKILL.md               # 入口：访谈 → 生成 → 复测 → 交付
+│   ├── SKILL.md               # 入口：三模式（Create / Improve / Retest）
 │   ├── brief.template.md      # 唯一输入契约
 │   ├── references/
 │   │   ├── interview.md       # 7 组问题库与跳转逻辑
 │   │   ├── generation-rules.md# brief → 目录/段落/脚本/用例 的推导规则
 │   │   ├── host-matrix.md     # 平台路径、字段、打包、验证状态
 │   │   ├── method.md          # 设计依据与反模式
+│   │   ├── improve.md         # Improve：S0–S10、100 分制、报告结构
 │   │   └── quality-gates.md   # 14 项自检与 R1–R4
 │   ├── scripts/
 │   │   ├── validate_skill.py  # 结构校验（20+ 项）
@@ -193,7 +200,7 @@ R1–R4 的含义：
 
 ## ⚠️ 限制
 
-- v1 只做 **Create + 复测**，不含"改进他人已有 skill"。
+- v2 起支持 **Create / Improve / Retest**；Improve 默认只诊断或改副本，改原目录需备份并逐项确认。
 - R1 为启发式判定，不等同真实模型路由。
 - R4 需要人工/子代理执行，未自动化。
 - 未在 Windows 上验证；`shasum` 在 Linux 需换 `sha256sum`。
