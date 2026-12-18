@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="skill-builder icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="94" cy="30" r="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- App icon base -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#glow)"/>
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Modular skill blocks (2x2 grid with top-right block snapping into place) -->
+  <rect x="28" y="34" width="30" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="28" y="70" width="30" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="64" y="70" width="30" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.95"/>
+
+  <!-- Floating / snapping block with slight offset -->
+  <rect x="70" y="28" width="30" height="30" rx="8" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Craft spark inside snapping block -->
+  <path d="M85 35 L87.2 40.8 L93 43 L87.2 45.2 L85 51 L82.8 45.2 L77 43 L82.8 40.8 Z"
+        fill="#1D4ED8"/>
+</svg>

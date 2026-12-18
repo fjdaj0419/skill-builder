@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/icon.svg" alt="skill-builder icon" width="72" height="72" />
+</p>
+
 # skill-builder
 
 > Turn repeatable workflows, SOPs or scripts into installable, triggerable, testable Agent Skills.

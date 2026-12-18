@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/icon.svg" alt="skill-builder icon" width="72" height="72" />
+</p>
+
 # skill-builder
 
 > 把重复流程、SOP 或脚本，做成可安装、可触发、可复测的 Agent Skill。
